@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vilkio · inverterių ugniasienė Lietuvos saulės elektrinėms</title>
+<meta name="description" content="Vilkio yra nedidelė ugniasienė Huawei ir Sungrow saulės elektrinėms. Ji blokuoja gamintojo nuotolinę prieigą, išlaiko stebėseną ir operatoriaus valdymą bei registruoja kiekvieną komandą.">
+<link rel="canonical" href="https://vilkio.com/lt/">
+<link rel="alternate" hreflang="en" href="https://vilkio.com/">
+<link rel="alternate" hreflang="lt" href="https://vilkio.com/lt/">
+<link rel="alternate" hreflang="x-default" href="https://vilkio.com/">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon-180.png">
+<meta name="theme-color" content="#F4F5F2">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vilkio · inverterių ugniasienė Lietuvos saulės elektrinėms">
+<meta property="og:description" content="Vilkio yra nedidelė ugniasienė Huawei ir Sungrow saulės elektrinėms. Ji blokuoja gamintojo nuotolinę prieigą, išlaiko stebėseną ir operatoriaus valdymą bei registruoja kiekvieną komandą.">
+<meta property="og:url" content="https://vilkio.com/lt/">
+<meta property="og:image" content="https://vilkio.com/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/sg-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a href="#top" aria-label="Vilkio"><img src="../img/vilkio-lockup.svg" alt="Vilkio" width="124" height="36"></a>
+  <nav><a class="nl" href="#how">Kaip veikia</a><a class="nl" href="#law">Įstatymas</a><a class="nl" href="#brands">Gamintojai</a><a class="nl" href="#faq">DUK</a><a class="lang" href="../" hreflang="en" title="English">EN</a></nav>
+  <a class="btn amber small" href="#pilot">Į pilotą</a>
+</div></header>
+<main id="top">
+<section class="hero"><div class="wrap">
+  <div class="hero-head">
+    <div><p class="status"><i></i>Kuriama. Ieškome pilotinių montuotojų Lietuvoje.</p><h1>Užblokuokite inverterio gamintojo prieigą. Visa kita veiks kaip veikė.</h1></div>
+    <div><p class="lead">Vilkio yra nedidelė ugniasienė, montuojama ant DIN bėgelio šalia Huawei ar Sungrow inverterio. Ji nutraukia gamintojo debesijos ryšį, kaip reikalauja Lietuvos taisyklė didesnėms nei 100 kW elektrinėms, o jūsų stebėsena ir operatoriaus valdymas veikia toliau. Kiekviena komanda įrašoma į žurnalą.</p>
+      <div class="ctas"><a class="btn amber" href="#pilot">Prisijunkite prie piloto</a><a class="arrow" href="#law">Ką reikalauja įstatymas</a></div></div>
+  </div>
+  <figure class="sheet" style="margin:0">
+    <div class="fig" data-mark="../img/vilkio-mark-black.svg" data-l='{&quot;inv&quot;: &quot;Inverteris ar baterija&quot;, &quot;din&quot;: &quot;ant DIN bėgelio&quot;, &quot;mon&quot;: &quot;Jūsų stebėsena&quot;, &quot;grid&quot;: &quot;Tinklo operatorius&quot;, &quot;cloud&quot;: &quot;Gamintojo debesija&quot;, &quot;bus&quot;: &quot;RS485 · Modbus RTU&quot;, &quot;allowed&quot;: &quot;Leidžiama ir registruojama&quot;, &quot;blocked&quot;: &quot;Blokuojama ir registruojama&quot;}'><svg role="img" aria-label="Inverteris ar baterija → Vilkio → Jūsų stebėsena, Tinklo operatorius. Gamintojo debesija: Blokuojama ir registruojama"></svg></div>
+    <div class="log" id="how-log"><header><b>Įrenginio žurnalas</b><span>Pavyzdys</span></header><ol><li><time>08:14:02</time><span class="v allow">ALLOW</span><p>READ  inverter 1 · active power 87.4 kW → monitoring</p></li><li><time>08:14:05</time><span class="v allow">ALLOW</span><p>WRITE active power limit 70 % ← grid operator</p></li><li><time>08:14:05</time><span class="v chain">CHAIN</span><p>entry 18 204 · sha256 9f3c…e21a</p></li><li><time>08:15:31</time><span class="v block">BLOCK</span><p>OUT   vendor cloud · no route from inverter LAN</p></li><li><time>08:15:44</time><span class="v block">BLOCK</span><p>WRITE firmware update · not on allowlist</p></li></ol></div>
+    <div class="titleblock"><div><span>Brėžinys</span><b>Tipinis įrengimas</b></div><div><span>Elektrinė</span><b>Saulės ar kaupimo, virš 100 kW</b></div><div><span>Gamintojai</span><b>Huawei, Sungrow</b></div><div><span>Lapas</span><b>1 iš 1</b></div></div>
+  </figure>
+</div></section>
+
+<section id="law" class="law band"><div class="wrap">
+  <div class="law-head"><h2>Lietuvos reikalavimas, punktas po punkto.</h2><p>Elektros energetikos įstatymo 73³ straipsnis reikalauja, kad didesnės nei 100 kW saulės, vėjo elektrinės ir kaupimo įrenginiai neleistų didelės rizikos gamintojams nuotoliniu būdu jungtis ir kontroliuotų visus kitus ryšius. Štai ką tai reiškia objekte ir kurią dalį perima Vilkio.</p></div>
+  <div class="facts"><div><b>100 kW+</b><span>Saulės, vėjo ir kaupimo įrenginiai, kuriems taikoma</span></div><div><b>2026 m. vidurys</b><span>Terminas esamoms elektrinėms, jau praėjęs</span></div><div><b>Atjungimas</b><span>Ką operatorius gali padaryti su reikalavimų neatitinkančia elektrine</span></div></div>
+  <div class="tbl"><table class="stack"><thead><tr><th>Reikalavimas</th><th>Ką daro Vilkio</th><th>Ką dar darote jūs</th></tr></thead><tbody><tr><td>Elektrinės įranga neturi tiesioginio interneto ryšio</td><td data-l="Ką daro Vilkio">Vienintelis inverterio ryšys yra Vilkio, o Vilkio neduoda jam kelio į internetą.</td><td data-l="Ką dar darote jūs">Atjunkite gamintojo modulį (SDongle, WiNet‑S).</td></tr><tr><td>Ugniasienė tarp elektrinės ir išorinių tinklų</td><td data-l="Ką daro Vilkio">Vilkio ir yra ta ugniasienė: draudžiama viskas, kas nėra elektrinės leidžiamųjų sąraše.</td><td data-l="Ką dar darote jūs">Suderinkite leidžiamųjų sąrašą su elektrinės savininku.</td></tr><tr><td>Jokios nuotolinės prieigos didelės rizikos gamintojams</td><td data-l="Ką daro Vilkio">Gamintojo debesija, nuotoliniai programinės įrangos atnaujinimai ir komandos blokuojami.</td><td data-l="Ką dar darote jūs">Nieko.</td></tr><tr><td>Išjungtas Wi-Fi ir Bluetooth</td><td data-l="Ką daro Vilkio">Vilkio pristatomas su išjungtais belaidžiais moduliais.</td><td data-l="Ką dar darote jūs">Išjunkite paties inverterio Wi-Fi tašką. Parodysime, kaip.</td></tr><tr><td>Asmeninės paskyros, jokių bendrų slaptažodžių</td><td data-l="Ką daro Vilkio">Kiekvienas žmogus gauna savo Vilkio prisijungimą su dviejų veiksnių autentifikacija.</td><td data-l="Ką dar darote jūs">Pašalinkite bendrus prisijungimus inverteryje.</td></tr><tr><td>Veiksmų auditas</td><td data-l="Ką daro Vilkio">Kiekvienas skaitymas ir rašymas saugomas grandine susietame žurnale, kurį galite eksportuoti.</td><td data-l="Ką dar darote jūs">Laikykite eksportą elektrinės byloje.</td></tr><tr><td>Deklaracija tinklo operatoriui</td><td data-l="Ką daro Vilkio">Konfigūracijos ataskaita, kurią galite pridėti prie deklaracijos.<span class=tag>planuojama</span></td><td data-l="Ką dar darote jūs">Pateikite ją ESO arba Litgrid.</td></tr></tbody></table></div>
+  <p class="caveat">Tai mūsų paprasta 73³ straipsnio ir jo įgyvendinimo taisyklių santrauka, ne teisinė konsultacija. Prieš remdamiesi ja, pasitikrinkite galiojantį tekstą.</p>
+</div></section>
+
+<section id="how" class="band"><div class="wrap">
+  <div class="how-head"><h2>Sukurta įrengti per vieną vizitą.</h2><p>Nereikia keisti inverterio ar tiesti naujų kabelių iki prijungimo taško. Vilkio pakeičia gamintojo modulį inverterio ryšio prievade.</p></div>
+  <div class="steps"><div class="step"><svg viewBox="0 0 300 180" aria-hidden="true"><rect x="40" y="22" width="120" height="130" rx="8" fill="#fff" stroke="#0E1B2C" stroke-width="1.6"/><path d="M138 22v130" stroke="#0E1B2C"/><rect x="58" y="40" width="50" height="22" rx="3" fill="#0E1B2C"/><rect x="62" y="122" width="18" height="16" rx="2" fill="none" stroke="#0E1B2C" stroke-width="1.4"/><g transform="translate(196 92) rotate(18)"><rect x="-16" y="0" width="32" height="54" rx="5" fill="#fff" stroke="#D3372B" stroke-width="1.8"/><rect x="-8" y="-12" width="16" height="13" fill="#fff" stroke="#D3372B" stroke-width="1.6"/><circle cx="0" cy="18" r="3" fill="#D3372B"/></g><path d="M92 130 C 130 130, 150 110, 176 98" fill="none" stroke="#D3372B" stroke-width="2" stroke-dasharray="5 4"/><path d="M168 92l9 6-10 4" fill="none" stroke="#D3372B" stroke-width="2" stroke-linecap="round"/><text x="196" y="174" font-family="Inter" font-size="12" fill="#46525F" text-anchor="middle">modulis lauk</text></svg><h3>Atjunkite modulį</h3><p>Gamintojo debesijos modulis išimamas. Nuo šiol niekas inverteryje nesikalba su gamintoju.</p></div><div class="step"><svg viewBox="0 0 300 180" aria-hidden="true"><rect x="20" y="92" width="260" height="16" fill="#D7DBD6" stroke="#0E1B2C"/><g fill="#B9BFB8"><rect x="26" y="97" width="9" height="6" rx="2"/><rect x="44" y="97" width="9" height="6" rx="2"/><rect x="62" y="97" width="9" height="6" rx="2"/><rect x="80" y="97" width="9" height="6" rx="2"/><rect x="98" y="97" width="9" height="6" rx="2"/><rect x="116" y="97" width="9" height="6" rx="2"/><rect x="134" y="97" width="9" height="6" rx="2"/><rect x="152" y="97" width="9" height="6" rx="2"/><rect x="170" y="97" width="9" height="6" rx="2"/><rect x="188" y="97" width="9" height="6" rx="2"/><rect x="206" y="97" width="9" height="6" rx="2"/><rect x="224" y="97" width="9" height="6" rx="2"/><rect x="242" y="97" width="9" height="6" rx="2"/><rect x="260" y="97" width="9" height="6" rx="2"/></g><rect x="116" y="46" width="70" height="104" rx="5" fill="#EEF0ED" stroke="#0E1B2C" stroke-width="1.6"/><rect x="126" y="62" width="50" height="72" rx="3" fill="#fff" stroke="#0E1B2C"/><rect x="126" y="62" width="50" height="20" fill="#F5B400"/><rect x="124" y="36" width="12" height="10" fill="#fff" stroke="#0E1B2C"/><rect x="140" y="36" width="12" height="10" fill="#fff" stroke="#0E1B2C"/><path d="M130 36 V30 H60" fill="none" stroke="#F5B400" stroke-width="3"/><path d="M146 36 V16 H60" fill="none" stroke="#0E1B2C" stroke-width="3"/><text x="34" y="34" font-family="IBM Plex Mono" font-size="12" fill="#46525F">A+</text><text x="34" y="20" font-family="IBM Plex Mono" font-size="12" fill="#46525F">B−</text><circle cx="138" cy="96" r="3" fill="#1E8E4E"/><circle cx="150" cy="96" r="3" fill="#F5B400"/><circle cx="162" cy="96" r="3" fill="#D3372B"/><text x="151" y="172" font-family="Inter" font-size="12" fill="#46525F" text-anchor="middle">ant DIN bėgelio</text></svg><h3>Prijunkite RS485 prie Vilkio</h3><p>Du laidai iki Vilkio ant DIN bėgelio. Vilkio tampa vieninteliu įrenginiu, kuris skaito ir rašo į inverterį.</p></div><div class="step"><svg viewBox="0 0 300 180" aria-hidden="true"><rect x="30" y="14" width="240" height="140" rx="6" fill="#fff" stroke="#0E1B2C" stroke-width="1.4"/><path d="M30 40h240" stroke="#CDD2CC"/><text x="44" y="32" font-family="Inter" font-size="12" font-weight="600" fill="#0E1B2C">Leidžiamųjų sąrašas</text><text x="44" y="67" font-family="Inter" font-size="13" fill="#0E1B2C">Jūsų stebėsena</text><rect x="216" y="53" width="36" height="18" rx="9" fill="#1E8E4E"/><circle cx="243" cy="62" r="6.5" fill="#fff"/><path d="M44 78h208" stroke="#E2E5E0"/><text x="44" y="99" font-family="Inter" font-size="13" fill="#0E1B2C">Tinklo operatorius</text><rect x="216" y="85" width="36" height="18" rx="9" fill="#1E8E4E"/><circle cx="243" cy="94" r="6.5" fill="#fff"/><path d="M44 110h208" stroke="#E2E5E0"/><text x="44" y="131" font-family="Inter" font-size="13" fill="#0E1B2C">Gamintojo debesija</text><rect x="216" y="117" width="36" height="18" rx="9" fill="#CDD2CC"/><circle cx="225" cy="126" r="6.5" fill="#fff"/></svg><h3>Pasirinkite, kas praeina</h3><p>Jūsų stebėsenos platforma ir tinklo operatorius įtraukiami į leidžiamųjų sąrašą. Visa kita lieka už durų, o kiekviena užklausa registruojama.</p></div></div>
+</div></section>
+
+<section class="band law" id="brands"><div class="wrap duo">
+  <div><h2>Gamintojai, po vieną.</h2><div class="tbl" style="margin-top:0"><table class="stack brands"><thead><tr><th>Gamintojas</th><th>Įranga</th><th>Būsena</th></tr></thead><tbody><tr><td><b>Huawei</b></td><td data-l="Įranga">SUN2000 inverteriai, LUNA2000 baterijos</td><td data-l="Būsena"><span class="state first">Pirmieji, pilote</span></td></tr><tr><td><b>Sungrow</b></td><td data-l="Įranga">SH hibridiniai inverteriai ir jų baterijos</td><td data-l="Būsena"><span class="state first">Pirmieji, pilote</span></td></tr><tr><td><b>GoodWe, Growatt, Solis, Deye</b></td><td data-l="Įranga">Toliau, po vieną gamintoją</td><td data-l="Būsena"><span class="state next">Planuojama</span></td></tr></tbody></table></div><p class="caveat">Naudojate kitą įrangą? Parašykite formoje žemiau: tai lemia, ką kursime toliau.</p></div>
+  <div id="faq"><h2>Atsakymai be užuolankų.</h2><div class="qa"><h3>Ar Vilkio sertifikuotas?</h3><p>Dar ne. Vilkio kuriamas, o pilotas skirtas išbandyti jį realiose elektrinėse. Prieš komercinį pardavimą planuojame ES kibernetinio atsparumo akto atitikties vertinimą, taikomą ugniasienėms.</p></div><div class="qa"><h3>Ar savininkas matys gamybos duomenis?</h3><p>Taip, jūsų pasirinktoje stebėsenos platformoje, pvz., SCADA ar nepriklausomame portale. Nutraukiama tik gamintojo debesija, todėl jo programėlė nustoja atsinaujinti.</p></div><div class="qa"><h3>Ar tinklo operatorius galės riboti galią?</h3><p>Taip. Operatoriaus nustatymai ir ribojimai praleidžiami ir registruojami.</p></div><div class="qa"><h3>Kas bus, jei Vilkio sugestų?</h3><p>Inverteris toliau gamina pagal savo nustatymus. Tiesiog iš išorės jo nepasiekti, kol Vilkio vėl veiks.</p></div><div class="qa"><h3>Kas kuria Vilkio?</h3><p>Vilkio yra ankstyvos stadijos startuolis, kuriam vadovauja įkūrėjas Teme. Rašykite <a href="mailto:teme@vilkio.com">teme@vilkio.com</a> bet kada.</p></div></div>
+</div></section>
+
+<section id="pilot" class="pilot band"><div class="wrap pilot-grid">
+  <div><h2>Būkite vieni pirmųjų montuotojų, įrengusių Vilkio.</h2><p class="intro">Ieškome kelių Lietuvos montuotojų ir priežiūros (O&amp;M) įmonių, prižiūrinčių didesnes nei 100 kW Huawei ar Sungrow elektrines.</p>
+    <div class="lists"><div><h3>Jūs gaunate</h3><ul><li>Nemokamus pilotinius įrenginius savo objektams</li><li>Montavimo pagalbą tiesiai iš įkūrėjo</li><li>Balsą, kokie gamintojai ir funkcijos bus kitos</li></ul></div><div><h3>Mes prašome</h3><ul><li>Vienos didesnės nei 100 kW elektrinės bandymams, su savininko sutikimu</li><li>Atviro atsiliepimo po pirmojo mėnesio</li></ul></div></div>
+    <div class="next"><h3>Kas toliau</h3><ol><li><b>Trumpas skambutis</b><span>15 minučių apie jūsų elektrines, gamintojus ir ko klausia savininkai.</span></li><li><b>Kartu išsirenkame elektrinę</b><span>Vieną Huawei ar Sungrow objektą, kurio savininkas sutinka išbandyti.</span></li><li><b>Įrengiame ir stebime</b><span>Įrengiame Vilkio kartu su jūsų komanda ir mėnesį kartu tikriname žurnalą.</span></li></ol></div></div>
+  <form id="pilot-form" data-subject="Vilkio pilotas" data-lines="Vardas|Įmonė|El. paštas|Elektrinių virš 100 kW|Gamintojai">
+    <h3>Papasakokite apie savo elektrines</h3>
+    <div class="row2"><label>Vardas<input id="f-name" name="name" required autocomplete="name"></label><label>Įmonė<input id="f-company" name="company" required autocomplete="organization"></label></div>
+    <label>El. paštas<input id="f-email" name="email" type="email" required autocomplete="email"></label>
+    <div class="row2"><label>Elektrinių virš 100 kW (nebūtina)<input id="f-plants" name="plants" inputmode="numeric"></label><label>Inverterių gamintojai (nebūtina)<input id="f-brands" name="brands"></label></div>
+    <label>Kita (nebūtina)<textarea id="f-msg" name="msg" rows="3"></textarea></label>
+    <button class="btn ink" type="submit">Siųsti</button>
+    <p class="done" role="status">Jūsų el. pašto programa turėtų būti atidaryta. Jei ne, rašykite hello@vilkio.com.</p>
+    <p class="note">Atsidarys jūsų el. pašto programa su paruošta žinute adresu <a href="mailto:hello@vilkio.com">hello@vilkio.com</a>.</p>
+  </form>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <div class="foot">
+    <div><img src="../img/vilkio-lockup-reversed.svg" alt="Vilkio" width="150" height="44"></div>
+    <div><h4>Kontaktai</h4><a href="mailto:hello@vilkio.com">hello@vilkio.com</a><a href="mailto:teme@vilkio.com">teme@vilkio.com</a></div>
+    <div><h4>Kalba</h4><a href="../" hreflang="en">English</a><a href="./" hreflang="lt">Lietuviškai</a></div>
+  </div>
+  <p class="fine">© 2026 Vilkio. Produktas kuriamas; niekas šiame puslapyje nėra sertifikavimo teiginys.</p>
+</div></footer>
+<script src="../main.js" defer></script>
+</body>
+</html>

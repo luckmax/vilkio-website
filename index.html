@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vilkio · inverter firewall for Lithuanian solar plants</title>
+<meta name="description" content="Vilkio is a small firewall for Huawei and Sungrow solar plants. It blocks the manufacturer’s remote access, keeps monitoring and grid-operator control working, and logs every command.">
+<link rel="canonical" href="https://vilkio.com/">
+<link rel="alternate" hreflang="en" href="https://vilkio.com/">
+<link rel="alternate" hreflang="lt" href="https://vilkio.com/lt/">
+<link rel="alternate" hreflang="x-default" href="https://vilkio.com/">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="img/apple-touch-icon-180.png">
+<meta name="theme-color" content="#F4F5F2">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vilkio · inverter firewall for Lithuanian solar plants">
+<meta property="og:description" content="Vilkio is a small firewall for Huawei and Sungrow solar plants. It blocks the manufacturer’s remote access, keeps monitoring and grid-operator control working, and logs every command.">
+<meta property="og:url" content="https://vilkio.com/">
+<meta property="og:image" content="https://vilkio.com/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/sg-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a href="#top" aria-label="Vilkio"><img src="img/vilkio-lockup.svg" alt="Vilkio" width="124" height="36"></a>
+  <nav><a class="nl" href="#how">How it works</a><a class="nl" href="#law">The law</a><a class="nl" href="#brands">Brands</a><a class="nl" href="#faq">FAQ</a><a class="lang" href="lt/" hreflang="lt" title="Lietuviškai">LT</a></nav>
+  <a class="btn amber small" href="#pilot">Join the pilot</a>
+</div></header>
+<main id="top">
+<section class="hero"><div class="wrap">
+  <div class="hero-head">
+    <div><p class="status"><i></i>In development. Now recruiting pilot installers in Lithuania.</p><h1>Block the inverter maker’s remote access. Keep everything else working.</h1></div>
+    <div><p class="lead">Vilkio is a small firewall that mounts on the DIN rail beside a Huawei or Sungrow inverter. It cuts the manufacturer’s cloud link, as Lithuania’s rule for plants over 100 kW requires, while your monitoring and the grid operator’s control keep running. Every command is logged.</p>
+      <div class="ctas"><a class="btn amber" href="#pilot">Join the installer pilot</a><a class="arrow" href="#law">Read what the law asks</a></div></div>
+  </div>
+  <figure class="sheet" style="margin:0">
+    <div class="fig" data-mark="img/vilkio-mark-black.svg" data-l='{&quot;inv&quot;: &quot;Inverter or battery&quot;, &quot;din&quot;: &quot;on the DIN rail&quot;, &quot;mon&quot;: &quot;Your monitoring&quot;, &quot;grid&quot;: &quot;Grid operator&quot;, &quot;cloud&quot;: &quot;Manufacturer cloud&quot;, &quot;bus&quot;: &quot;RS485 · Modbus RTU&quot;, &quot;allowed&quot;: &quot;Allowed, and logged&quot;, &quot;blocked&quot;: &quot;Blocked, and logged&quot;}'><svg role="img" aria-label="Inverter or battery → Vilkio → Your monitoring, Grid operator. Manufacturer cloud: Blocked, and logged"></svg></div>
+    <div class="log" id="how-log"><header><b>Device log</b><span>Illustration</span></header><ol><li><time>08:14:02</time><span class="v allow">ALLOW</span><p>READ  inverter 1 · active power 87.4 kW → monitoring</p></li><li><time>08:14:05</time><span class="v allow">ALLOW</span><p>WRITE active power limit 70 % ← grid operator</p></li><li><time>08:14:05</time><span class="v chain">CHAIN</span><p>entry 18 204 · sha256 9f3c…e21a</p></li><li><time>08:15:31</time><span class="v block">BLOCK</span><p>OUT   vendor cloud · no route from inverter LAN</p></li><li><time>08:15:44</time><span class="v block">BLOCK</span><p>WRITE firmware update · not on allowlist</p></li></ol></div>
+    <div class="titleblock"><div><span>Drawing</span><b>Typical installation</b></div><div><span>Plant</span><b>PV or storage, over 100 kW</b></div><div><span>Brands</span><b>Huawei, Sungrow</b></div><div><span>Sheet</span><b>1 of 1</b></div></div>
+  </figure>
+</div></section>
+
+<section id="law" class="law band"><div class="wrap">
+  <div class="law-head"><h2>Lithuania’s rule, line by line.</h2><p>Article 73³ of the Law on Electricity requires solar, wind and storage plants over 100 kW to shut out remote access by high-risk manufacturers and to control every other connection. Here is what that means on site, and which part Vilkio takes off your hands.</p></div>
+  <div class="facts"><div><b>100 kW+</b><span>Solar, wind and storage plants in scope</span></div><div><b>Mid-2026</b><span>Deadline for existing plants, already passed</span></div><div><b>Disconnection</b><span>What grid operators can do to plants that don’t comply</span></div></div>
+  <div class="tbl"><table class="stack"><thead><tr><th>Requirement</th><th>What Vilkio does</th><th>What you still do</th></tr></thead><tbody><tr><td>No direct internet link for plant equipment</td><td data-l="What Vilkio does">The inverter’s only connection is Vilkio, and Vilkio gives it no route to the internet.</td><td data-l="What you still do">Unplug the manufacturer’s dongle (SDongle, WiNet‑S).</td></tr><tr><td>A firewall between the plant and outside networks</td><td data-l="What Vilkio does">Vilkio is that firewall: everything is denied unless it is on the plant’s allowlist.</td><td data-l="What you still do">Agree the allowlist with the plant owner.</td></tr><tr><td>No remote access for high-risk manufacturers</td><td data-l="What Vilkio does">Vendor cloud, remote firmware updates and remote commands are blocked.</td><td data-l="What you still do">Nothing.</td></tr><tr><td>Wi-Fi and Bluetooth switched off</td><td data-l="What Vilkio does">Vilkio ships with its wireless radios disabled.</td><td data-l="What you still do">Turn off the inverter’s own Wi-Fi hotspot. We’ll show you how.</td></tr><tr><td>Individual accounts, no shared passwords</td><td data-l="What Vilkio does">Every person gets their own Vilkio login with two-factor sign-in.</td><td data-l="What you still do">Remove shared logins on the inverter.</td></tr><tr><td>An audit trail</td><td data-l="What Vilkio does">Every read and write is stored in a hash-chained log you can export.</td><td data-l="What you still do">Keep the export in the plant file.</td></tr><tr><td>A declaration to the grid operator</td><td data-l="What Vilkio does">A configuration report you can attach to the declaration.<span class=tag>planned</span></td><td data-l="What you still do">Submit it to ESO or Litgrid.</td></tr></tbody></table></div>
+  <p class="caveat">Our plain-language summary of Article 73³ and its implementing rules, not legal advice. Check the current text before you rely on it.</p>
+</div></section>
+
+<section id="how" class="band"><div class="wrap">
+  <div class="how-head"><h2>Designed to fit in one site visit.</h2><p>No inverter swap, no new cabling to the grid connection. Vilkio replaces the manufacturer’s dongle on the inverter’s communication port.</p></div>
+  <div class="steps"><div class="step"><svg viewBox="0 0 300 180" aria-hidden="true"><rect x="40" y="22" width="120" height="130" rx="8" fill="#fff" stroke="#0E1B2C" stroke-width="1.6"/><path d="M138 22v130" stroke="#0E1B2C"/><rect x="58" y="40" width="50" height="22" rx="3" fill="#0E1B2C"/><rect x="62" y="122" width="18" height="16" rx="2" fill="none" stroke="#0E1B2C" stroke-width="1.4"/><g transform="translate(196 92) rotate(18)"><rect x="-16" y="0" width="32" height="54" rx="5" fill="#fff" stroke="#D3372B" stroke-width="1.8"/><rect x="-8" y="-12" width="16" height="13" fill="#fff" stroke="#D3372B" stroke-width="1.6"/><circle cx="0" cy="18" r="3" fill="#D3372B"/></g><path d="M92 130 C 130 130, 150 110, 176 98" fill="none" stroke="#D3372B" stroke-width="2" stroke-dasharray="5 4"/><path d="M168 92l9 6-10 4" fill="none" stroke="#D3372B" stroke-width="2" stroke-linecap="round"/><text x="196" y="174" font-family="Inter" font-size="12" fill="#46525F" text-anchor="middle">dongle out</text></svg><h3>Unplug the dongle</h3><p>The manufacturer’s cloud dongle comes out. From now on, nothing on the inverter talks to the vendor.</p></div><div class="step"><svg viewBox="0 0 300 180" aria-hidden="true"><rect x="20" y="92" width="260" height="16" fill="#D7DBD6" stroke="#0E1B2C"/><g fill="#B9BFB8"><rect x="26" y="97" width="9" height="6" rx="2"/><rect x="44" y="97" width="9" height="6" rx="2"/><rect x="62" y="97" width="9" height="6" rx="2"/><rect x="80" y="97" width="9" height="6" rx="2"/><rect x="98" y="97" width="9" height="6" rx="2"/><rect x="116" y="97" width="9" height="6" rx="2"/><rect x="134" y="97" width="9" height="6" rx="2"/><rect x="152" y="97" width="9" height="6" rx="2"/><rect x="170" y="97" width="9" height="6" rx="2"/><rect x="188" y="97" width="9" height="6" rx="2"/><rect x="206" y="97" width="9" height="6" rx="2"/><rect x="224" y="97" width="9" height="6" rx="2"/><rect x="242" y="97" width="9" height="6" rx="2"/><rect x="260" y="97" width="9" height="6" rx="2"/></g><rect x="116" y="46" width="70" height="104" rx="5" fill="#EEF0ED" stroke="#0E1B2C" stroke-width="1.6"/><rect x="126" y="62" width="50" height="72" rx="3" fill="#fff" stroke="#0E1B2C"/><rect x="126" y="62" width="50" height="20" fill="#F5B400"/><rect x="124" y="36" width="12" height="10" fill="#fff" stroke="#0E1B2C"/><rect x="140" y="36" width="12" height="10" fill="#fff" stroke="#0E1B2C"/><path d="M130 36 V30 H60" fill="none" stroke="#F5B400" stroke-width="3"/><path d="M146 36 V16 H60" fill="none" stroke="#0E1B2C" stroke-width="3"/><text x="34" y="34" font-family="IBM Plex Mono" font-size="12" fill="#46525F">A+</text><text x="34" y="20" font-family="IBM Plex Mono" font-size="12" fill="#46525F">B−</text><circle cx="138" cy="96" r="3" fill="#1E8E4E"/><circle cx="150" cy="96" r="3" fill="#F5B400"/><circle cx="162" cy="96" r="3" fill="#D3372B"/><text x="151" y="172" font-family="Inter" font-size="12" fill="#46525F" text-anchor="middle">on the DIN rail</text></svg><h3>Wire RS485 to Vilkio</h3><p>Two wires to Vilkio on the DIN rail. Vilkio becomes the only device that reads from or writes to the inverter.</p></div><div class="step"><svg viewBox="0 0 300 180" aria-hidden="true"><rect x="30" y="14" width="240" height="140" rx="6" fill="#fff" stroke="#0E1B2C" stroke-width="1.4"/><path d="M30 40h240" stroke="#CDD2CC"/><text x="44" y="32" font-family="Inter" font-size="12" font-weight="600" fill="#0E1B2C">Allowlist</text><text x="44" y="67" font-family="Inter" font-size="13" fill="#0E1B2C">Your monitoring</text><rect x="216" y="53" width="36" height="18" rx="9" fill="#1E8E4E"/><circle cx="243" cy="62" r="6.5" fill="#fff"/><path d="M44 78h208" stroke="#E2E5E0"/><text x="44" y="99" font-family="Inter" font-size="13" fill="#0E1B2C">Grid operator</text><rect x="216" y="85" width="36" height="18" rx="9" fill="#1E8E4E"/><circle cx="243" cy="94" r="6.5" fill="#fff"/><path d="M44 110h208" stroke="#E2E5E0"/><text x="44" y="131" font-family="Inter" font-size="13" fill="#0E1B2C">Manufacturer cloud</text><rect x="216" y="117" width="36" height="18" rx="9" fill="#CDD2CC"/><circle cx="225" cy="126" r="6.5" fill="#fff"/></svg><h3>Choose who gets through</h3><p>Your monitoring platform and the grid operator go on the allowlist. Everything else stays out, and every request is logged.</p></div></div>
+</div></section>
+
+<section class="band law" id="brands"><div class="wrap duo">
+  <div><h2>Brands, one at a time.</h2><div class="tbl" style="margin-top:0"><table class="stack brands"><thead><tr><th>Brand</th><th>Equipment</th><th>Status</th></tr></thead><tbody><tr><td><b>Huawei</b></td><td data-l="Equipment">SUN2000 inverters, LUNA2000 batteries</td><td data-l="Status"><span class="state first">First, in the pilot</span></td></tr><tr><td><b>Sungrow</b></td><td data-l="Equipment">SH hybrid inverters and their batteries</td><td data-l="Status"><span class="state first">First, in the pilot</span></td></tr><tr><td><b>GoodWe, Growatt, Solis, Deye</b></td><td data-l="Equipment">Next, one brand at a time</td><td data-l="Status"><span class="state next">Planned</span></td></tr></tbody></table></div><p class="caveat">Running something else? Tell us in the form below; it decides what we build next.</p></div>
+  <div id="faq"><h2>Straight answers.</h2><div class="qa"><h3>Is Vilkio certified?</h3><p>Not yet. Vilkio is in development and the pilot is how we test it on real plants. We plan the EU Cyber Resilience Act conformity assessment for firewalls before commercial sale.</p></div><div class="qa"><h3>Will the owner still see their production data?</h3><p>Yes, in the monitoring platform you choose, such as your SCADA or an independent portal. Only the manufacturer’s own cloud is cut off, so its app stops updating.</p></div><div class="qa"><h3>Can the grid operator still curtail the plant?</h3><p>Yes. Setpoints and limits from the grid operator are let through and logged.</p></div><div class="qa"><h3>What if Vilkio fails?</h3><p>The inverter keeps producing on its own settings. It simply can’t be reached from outside until Vilkio is back.</p></div><div class="qa"><h3>Who is behind Vilkio?</h3><p>Vilkio is an early-stage startup led by founder Teme. Write to <a href="mailto:teme@vilkio.com">teme@vilkio.com</a> any time.</p></div></div>
+</div></section>
+
+<section id="pilot" class="pilot band"><div class="wrap pilot-grid">
+  <div><h2>Be one of the first installers to fit Vilkio.</h2><p class="intro">We’re looking for a few Lithuanian installers and O&amp;M companies with Huawei or Sungrow plants over 100 kW.</p>
+    <div class="lists"><div><h3>You get</h3><ul><li>Free pilot units for your sites</li><li>Install support straight from the founder</li><li>A say in which brands and features come next</li></ul></div><div><h3>We ask for</h3><ul><li>One plant over 100 kW we can test on, with the owner’s OK</li><li>Honest feedback after the first month</li></ul></div></div>
+    <div class="next"><h3>What happens next</h3><ol><li><b>A short call</b><span>15 minutes on your plants, brands and what owners are asking for.</span></li><li><b>Pick a plant together</b><span>One Huawei or Sungrow site where the owner is happy to test.</span></li><li><b>Install and watch</b><span>We fit Vilkio with your team and check the log together for a month.</span></li></ol></div></div>
+  <form id="pilot-form" data-subject="Vilkio pilot" data-lines="Name|Company|Email|Plants over 100 kW|Brands">
+    <h3>Tell us about your plants</h3>
+    <div class="row2"><label>Name<input id="f-name" name="name" required autocomplete="name"></label><label>Company<input id="f-company" name="company" required autocomplete="organization"></label></div>
+    <label>Email<input id="f-email" name="email" type="email" required autocomplete="email"></label>
+    <div class="row2"><label>Plants over 100 kW (optional)<input id="f-plants" name="plants" inputmode="numeric"></label><label>Inverter brands (optional)<input id="f-brands" name="brands"></label></div>
+    <label>Anything else (optional)<textarea id="f-msg" name="msg" rows="3"></textarea></label>
+    <button class="btn ink" type="submit">Send</button>
+    <p class="done" role="status">Your email app should now be open. If it isn’t, write to hello@vilkio.com.</p>
+    <p class="note">This opens your email app with the message ready to send to <a href="mailto:hello@vilkio.com">hello@vilkio.com</a>.</p>
+  </form>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <div class="foot">
+    <div><img src="img/vilkio-lockup-reversed.svg" alt="Vilkio" width="150" height="44"><p>Vilkio means “the wolf’s” in Lithuanian.</p></div>
+    <div><h4>Contact</h4><a href="mailto:hello@vilkio.com">hello@vilkio.com</a><a href="mailto:teme@vilkio.com">teme@vilkio.com</a></div>
+    <div><h4>Language</h4><a href="" hreflang="en">English</a><a href="lt/" hreflang="lt">Lietuviškai</a></div>
+  </div>
+  <p class="fine">© 2026 Vilkio. Product in development; nothing on this page is a certification claim.</p>
+</div></footer>
+<script src="main.js" defer></script>
+</body>
+</html>
