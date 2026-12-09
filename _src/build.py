@@ -1,4 +1,6 @@
-import os, json, html, pathlib
+import os, json, html, pathlib, hashlib
+HERE=pathlib.Path(__file__).resolve().parent
+VER=hashlib.sha1((HERE/"style.css").read_bytes()+(HERE/"main.js").read_bytes()).hexdigest()[:8]
 OUT = os.environ.get("OUT", "/home/claude/v2")
 CK='<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8.5l3 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
@@ -154,7 +156,7 @@ def page(t):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="{R}fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{R}fonts/sg-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{R}style.css">
+<link rel="stylesheet" href="{R}style.css?v={VER}">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -218,7 +220,7 @@ def page(t):
   </div>
   <p class="fine">{t['ft_fine']}</p>
 </div></footer>
-<script src="{R}main.js" defer></script>
+<script src="{R}main.js?v={VER}" defer></script>
 </body>
 </html>
 '''
