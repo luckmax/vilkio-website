@@ -153,6 +153,8 @@ def page(t):
 <meta property="og:description" content="{e(t['desc'])}">
 <meta property="og:url" content="https://vilkio.com/{t['self']}">
 <meta property="og:image" content="https://vilkio.com/img/og.png">
+<meta property="og:site_name" content="Vilkio">
+<script type="application/ld+json">{{"@context":"https://schema.org","@graph":[{{"@type":"Organization","@id":"https://vilkio.com/#org","name":"Vilkio","url":"https://vilkio.com/","logo":"https://vilkio.com/img/icon-512.png","email":"hello@vilkio.com","description":"{e(t['desc'])}"}},{{"@type":"WebSite","@id":"https://vilkio.com/#site","name":"Vilkio","url":"https://vilkio.com/","inLanguage":["en","lt"],"publisher":{{"@id":"https://vilkio.com/#org"}}}}]}}</script>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="{R}fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{R}fonts/sg-latin.woff2" as="font" type="font/woff2" crossorigin>
