@@ -17,6 +17,14 @@ def step3_rows(names):
     return out
 RAIL="".join(f'<rect x="{26+i*18}" y="97" width="9" height="6" rx="2"/>' for i in range(14))
 
+ICONS={
+ "net":'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/><path d="M4 4l16 16" stroke-width="2.2"/>',
+ "wall":'<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 9.7h18M3 14.3h18M9 5v4.7M15 5v4.7M6 9.7v4.6M12 9.7v4.6M18 9.7v4.6M9 14.3V19M15 14.3V19"/>',
+ "shield":'<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9.5 9.5l5 5M14.5 9.5l-5 5"/>',
+ "radio":'<path d="M5 9a10 10 0 0 1 14 0M8 12.5a5.5 5.5 0 0 1 8 0"/><circle cx="12" cy="16.5" r="1.2"/><path d="M4 4l16 16" stroke-width="2.2"/>',
+ "user":'<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/><rect x="15.5" y="3" width="6" height="5" rx="1"/>',
+ "log":'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/>',
+ "doc":'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13l2 2 4-4"/>'}
 LOG=[("08:14:02","allow","ALLOW","READ  inverter 1 · active power 87.4 kW → monitoring"),
      ("08:14:05","allow","ALLOW","WRITE active power limit 70 % ← grid operator"),
      ("08:14:05","chain","CHAIN","entry 18 204 · sha256 9f3c…e21a"),
@@ -30,7 +38,7 @@ T={
  nav=[("how","How it works"),("law","The law"),("brands","Brands"),("faq","FAQ")],pilot_btn="Join the pilot",
  status="In development. Now recruiting pilot installers in Lithuania.",
  h1="Block the inverter maker’s remote access. Keep everything else working.",
- lead="Vilkio is a small firewall that mounts on the DIN rail beside a Huawei or Sungrow inverter. It cuts the manufacturer’s cloud link, as Lithuania’s rule for plants over 100 kW requires, while your monitoring and the grid operator’s control keep running. Every command is logged.",
+ lead="Vilkio is a small firewall, now in development, that mounts on the DIN rail beside a Huawei or Sungrow inverter. It cuts the manufacturer’s cloud link, as Lithuania’s rule for plants over 100 kW requires, while your monitoring and the grid operator’s control keep running. Every command is logged.",
  cta="Join the installer pilot",cta2="Read what the law asks",
  L=dict(inv="Inverter or battery",din="on the DIN rail",mon="Your monitoring",grid="Grid operator",cloud="Manufacturer cloud",bus="RS485 · Modbus RTU",allowed="Allowed, and logged",blocked="Blocked, and logged"),
  log_t="Device log",log_s="Illustration",
@@ -38,15 +46,15 @@ T={
  law_h="Lithuania’s rule, line by line.",
  law_p="Article 73³ of the Law on Electricity requires solar, wind and storage plants over 100 kW to shut out remote access by high-risk manufacturers and to control every other connection. Here is what that means on site, and which part Vilkio takes off your hands.",
  facts=[("100 kW+","Solar, wind and storage plants in scope"),("Mid-2026","Deadline for existing plants, already passed"),("Disconnection","What grid operators can do to plants that don’t comply")],
- th=("Requirement","What Vilkio does","What you still do"),
- rows=[("No direct internet link for plant equipment","The inverter’s only connection is Vilkio, and Vilkio gives it no route to the internet.","Unplug the manufacturer’s dongle (SDongle, WiNet‑S)."),
-       ("A firewall between the plant and outside networks","Vilkio is that firewall: everything is denied unless it is on the plant’s allowlist.","Agree the allowlist with the plant owner."),
-       ("No remote access for high-risk manufacturers","Vendor cloud, remote firmware updates and remote commands are blocked.","Nothing."),
-       ("Wi-Fi and Bluetooth switched off","Vilkio ships with its wireless radios disabled.","Turn off the inverter’s own Wi-Fi hotspot. We’ll show you how."),
-       ("Individual accounts, no shared passwords","Every person gets their own Vilkio login with two-factor sign-in.","Remove shared logins on the inverter."),
-       ("An audit trail","Every read and write is stored in a hash-chained log you can export.","Keep the export in the plant file."),
-       ("A declaration to the grid operator","A configuration report you can attach to the declaration.","Submit it to ESO or Litgrid.")],
- planned="planned",
+ th=("Requirement","Vilkio will","You do"),
+ rows=[("net","No direct internet link","Give the inverter no route to the internet.","Unplug the vendor’s dongle."),
+       ("wall","A firewall at the plant edge","Block everything that isn’t on the plant’s allowlist.","Agree the allowlist with the owner."),
+       ("shield","No high-risk vendor access","Block vendor cloud, remote firmware and remote commands.","Nothing."),
+       ("radio","Wi-Fi and Bluetooth off","Ship with its radios disabled.","Switch off the inverter’s own hotspot."),
+       ("user","Personal logins only","Give each person their own login with two-factor sign-in.","Remove shared inverter logins."),
+       ("log","An audit trail","Log every read and write in a tamper-evident record.","Keep the export in the plant file."),
+       ("doc","Declaration to ESO or Litgrid","Export a configuration report to attach.","Submit the declaration.")],
+ planned="planned",status_note="Vilkio is in development. This is what the pilot units are being built to do.",cta_card=("Want this checked for your plants?","Join the pilot"),
  caveat="Our plain-language summary of Article 73³ and its implementing rules, not legal advice. Check the current text before you rely on it.",
  how_h="Designed to fit in one site visit.",how_p="No inverter swap, no new cabling to the grid connection. Vilkio replaces the manufacturer’s dongle on the inverter’s communication port.",
  steps=[("Unplug the dongle","The manufacturer’s cloud dongle comes out. From now on, nothing on the inverter talks to the vendor."),
@@ -76,7 +84,7 @@ T={
  nav=[("how","Kaip veikia"),("law","Įstatymas"),("brands","Gamintojai"),("faq","DUK")],pilot_btn="Į pilotą",
  status="Kuriama. Ieškome pilotinių montuotojų Lietuvoje.",
  h1="Užblokuokite inverterio gamintojo prieigą. Visa kita veiks kaip veikė.",
- lead="Vilkio yra nedidelė ugniasienė, montuojama ant DIN bėgelio šalia Huawei ar Sungrow inverterio. Ji nutraukia gamintojo debesijos ryšį, kaip reikalauja Lietuvos taisyklė didesnėms nei 100 kW elektrinėms, o jūsų stebėsena ir operatoriaus valdymas veikia toliau. Kiekviena komanda įrašoma į žurnalą.",
+ lead="Vilkio yra kuriama nedidelė ugniasienė, montuojama ant DIN bėgelio šalia Huawei ar Sungrow inverterio. Ji nutraukia gamintojo debesijos ryšį, kaip reikalauja Lietuvos taisyklė didesnėms nei 100 kW elektrinėms, o jūsų stebėsena ir operatoriaus valdymas veikia toliau. Kiekviena komanda įrašoma į žurnalą.",
  cta="Prisijunkite prie piloto",cta2="Ką reikalauja įstatymas",
  L=dict(inv="Inverteris ar baterija",din="ant DIN bėgelio",mon="Jūsų stebėsena",grid="Tinklo operatorius",cloud="Gamintojo debesija",bus="RS485 · Modbus RTU",allowed="Leidžiama ir registruojama",blocked="Blokuojama ir registruojama"),
  log_t="Įrenginio žurnalas",log_s="Pavyzdys",
@@ -84,15 +92,15 @@ T={
  law_h="Lietuvos reikalavimas, punktas po punkto.",
  law_p="Elektros energetikos įstatymo 73³ straipsnis reikalauja, kad didesnės nei 100 kW saulės, vėjo elektrinės ir kaupimo įrenginiai neleistų didelės rizikos gamintojams nuotoliniu būdu jungtis ir kontroliuotų visus kitus ryšius. Štai ką tai reiškia objekte ir kurią dalį perima Vilkio.",
  facts=[("100 kW+","Saulės, vėjo ir kaupimo įrenginiai, kuriems taikoma"),("2026 m. vidurys","Terminas esamoms elektrinėms, jau praėjęs"),("Atjungimas","Ką operatorius gali padaryti su reikalavimų neatitinkančia elektrine")],
- th=("Reikalavimas","Ką daro Vilkio","Ką dar darote jūs"),
- rows=[("Elektrinės įranga neturi tiesioginio interneto ryšio","Vienintelis inverterio ryšys yra Vilkio, o Vilkio neduoda jam kelio į internetą.","Atjunkite gamintojo modulį (SDongle, WiNet‑S)."),
-       ("Ugniasienė tarp elektrinės ir išorinių tinklų","Vilkio ir yra ta ugniasienė: draudžiama viskas, kas nėra elektrinės leidžiamųjų sąraše.","Suderinkite leidžiamųjų sąrašą su elektrinės savininku."),
-       ("Jokios nuotolinės prieigos didelės rizikos gamintojams","Gamintojo debesija, nuotoliniai programinės įrangos atnaujinimai ir komandos blokuojami.","Nieko."),
-       ("Išjungtas Wi-Fi ir Bluetooth","Vilkio pristatomas su išjungtais belaidžiais moduliais.","Išjunkite paties inverterio Wi-Fi tašką. Parodysime, kaip."),
-       ("Asmeninės paskyros, jokių bendrų slaptažodžių","Kiekvienas žmogus gauna savo Vilkio prisijungimą su dviejų veiksnių autentifikacija.","Pašalinkite bendrus prisijungimus inverteryje."),
-       ("Veiksmų auditas","Kiekvienas skaitymas ir rašymas saugomas grandine susietame žurnale, kurį galite eksportuoti.","Laikykite eksportą elektrinės byloje."),
-       ("Deklaracija tinklo operatoriui","Konfigūracijos ataskaita, kurią galite pridėti prie deklaracijos.","Pateikite ją ESO arba Litgrid.")],
- planned="planuojama",
+ th=("Reikalavimas","Vilkio","Jūs"),
+ rows=[("net","Jokio tiesioginio interneto ryšio","Neleis inverteriui jungtis prie interneto.","Atjunkite gamintojo modulį."),
+       ("wall","Ugniasienė elektrinės riboje","Blokuos viską, ko nėra leidžiamųjų sąraše.","Suderinkite sąrašą su savininku."),
+       ("shield","Jokios didelės rizikos gamintojų prieigos","Blokuos gamintojo debesiją, nuotolinius atnaujinimus ir komandas.","Nieko."),
+       ("radio","Išjungtas Wi-Fi ir Bluetooth","Bus pristatomas su išjungtais belaidžiais moduliais.","Išjunkite inverterio Wi-Fi tašką."),
+       ("user","Tik asmeninės paskyros","Kiekvienam žmogui – atskiras prisijungimas su dviejų veiksnių patvirtinimu.","Pašalinkite bendrus prisijungimus."),
+       ("log","Veiksmų auditas","Registruos kiekvieną skaitymą ir rašymą apsaugotame žurnale.","Laikykite eksportą elektrinės byloje."),
+       ("doc","Deklaracija ESO ar Litgrid","Paruoš konfigūracijos ataskaitą pridėti.","Pateikite deklaraciją.")],
+ planned="planuojama",status_note="Vilkio kuriamas. Taip veiks pilotiniai įrenginiai.",cta_card=("Norite, kad patikrintume jūsų elektrines?","Prisijunkite prie piloto"),
  caveat="Tai mūsų paprasta 73³ straipsnio ir jo įgyvendinimo taisyklių santrauka, ne teisinė konsultacija. Prieš remdamiesi ja, pasitikrinkite galiojantį tekstą.",
  how_h="Sukurta įrengti per vieną vizitą.",how_p="Nereikia keisti inverterio ar tiesti naujų kabelių iki prijungimo taško. Vilkio pakeičia gamintojo modulį inverterio ryšio prievade.",
  steps=[("Atjunkite modulį","Gamintojo debesijos modulis išimamas. Nuo šiol niekas inverteryje nesikalba su gamintoju."),
@@ -124,7 +132,8 @@ def page(t):
     tb="".join(f'<div><span>{a}</span><b>{b}</b></div>' for a,b in t["tb"])
     facts="".join(f'<div><b>{a}</b><span>{b}</span></div>' for a,b in t["facts"])
     th=t["th"]
-    rows="".join(f'<tr><td>{a}</td><td data-l="{th[1]}">{b}{"<span class=tag>"+t["planned"]+"</span>" if i==6 else ""}</td><td data-l="{th[2]}">{c}</td></tr>' for i,(a,b,c) in enumerate(t["rows"]))
+    rows="".join(f'<li class="req"><svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[ic]}</svg><h3>{a}{" <span class=tag>"+t["planned"]+"</span>" if i==6 else ""}</h3><p class="v"><b>{th[1]}</b>{x}</p><p class="u"><b>{th[2]}</b>{y}</p></li>' for i,(ic,a,x,y) in enumerate(t["rows"]))
+    rows+=f'<li class="req cta"><h3>{t["cta_card"][0]}</h3><a class="btn amber" href="#pilot">{t["cta_card"][1]}</a></li>'
     d=t["d"]
     pics=[STEP1.replace("{d1}",d[0]),STEP2.replace("{rail}",RAIL).replace("{d2}",d[1]),STEP3.replace("{d3}",d[2]).replace("{rows}",step3_rows(t["allow3"]))]
     steps="".join(f'<div class="step">{pics[i]}<h3>{a}</h3><p>{b}</p></div>' for i,(a,b) in enumerate(t["steps"]))
@@ -183,7 +192,8 @@ def page(t):
 <section id="law" class="law band"><div class="wrap">
   <div class="law-head"><h2>{t['law_h']}</h2><p>{t['law_p']}</p></div>
   <div class="facts">{facts}</div>
-  <div class="tbl"><table class="stack"><thead><tr><th>{th[0]}</th><th>{th[1]}</th><th>{th[2]}</th></tr></thead><tbody>{rows}</tbody></table></div>
+  <p class="status-note"><i></i>{t['status_note']}</p>
+  <ol class="reqs">{rows}</ol>
   <p class="caveat">{t['caveat']}</p>
 </div></section>
 
