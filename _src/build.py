@@ -65,7 +65,7 @@ T={
  next_h="What happens next",next=[("A short call","15 minutes on your plants, brands and what owners are asking for."),("Pick a plant together","One Huawei or Sungrow site where the owner is happy to test."),("Install and watch","We fit Vilkio with your team and check the log together for a month.")],
  ask_h="We ask for",ask=["One plant over 100 kW we can test on, with the owner’s OK","Honest feedback after the first month"],
  f_h="Tell us about your plants",f=("Name","Company","Email","Plants over 100 kW (optional)","Inverter brands (optional)","Anything else (optional)"),f_btn="Send",
- f_note="This opens your email app with the message ready to send to",f_done="Your email app should now be open. If it isn’t, write to hello@vilkio.com.",
+ f_note="Goes straight to our inbox. Prefer email? Write to",f_done="Thanks, it’s sent. We’ll get back to you soon.",f_err="Sorry, that didn’t go through. Please email hello@vilkio.com.",f_wait="Sending…",
  mail_s="Vilkio pilot",mail_k=("Name","Company","Email","Plants over 100 kW","Brands"),
  ft_c="Contact",ft_l="Language",ft_tag="Vilkio means “the wolf’s” in Lithuanian.",ft_fine="© 2026 Vilkio. Product in development; nothing on this page is a certification claim."),
 "lt":dict(lang="lt",self="lt/",other="../",other_label="EN",other_name="English",R="../",
@@ -111,7 +111,7 @@ T={
  next_h="Kas toliau",next=[("Trumpas skambutis","15 minučių apie jūsų elektrines, gamintojus ir ko klausia savininkai."),("Kartu išsirenkame elektrinę","Vieną Huawei ar Sungrow objektą, kurio savininkas sutinka išbandyti."),("Įrengiame ir stebime","Įrengiame Vilkio kartu su jūsų komanda ir mėnesį kartu tikriname žurnalą.")],
  ask_h="Mes prašome",ask=["Vienos didesnės nei 100 kW elektrinės bandymams, su savininko sutikimu","Atviro atsiliepimo po pirmojo mėnesio"],
  f_h="Papasakokite apie savo elektrines",f=("Vardas","Įmonė","El. paštas","Elektrinių virš 100 kW (nebūtina)","Inverterių gamintojai (nebūtina)","Kita (nebūtina)"),f_btn="Siųsti",
- f_note="Atsidarys jūsų el. pašto programa su paruošta žinute adresu",f_done="Jūsų el. pašto programa turėtų būti atidaryta. Jei ne, rašykite hello@vilkio.com.",
+ f_note="Žinutė ateis tiesiai mums. Mieliau rašote laišką? Adresas",f_done="Ačiū, išsiųsta. Netrukus susisieksime.",f_err="Atsiprašome, nepavyko išsiųsti. Rašykite hello@vilkio.com.",f_wait="Siunčiama…",
  mail_s="Vilkio pilotas",mail_k=("Vardas","Įmonė","El. paštas","Elektrinių virš 100 kW","Gamintojai"),
  ft_c="Kontaktai",ft_l="Kalba",ft_tag="",ft_fine="© 2026 Vilkio. Produktas kuriamas; niekas šiame puslapyje nėra sertifikavimo teiginys.")}
 
@@ -197,14 +197,15 @@ def page(t):
   <div><h2>{t['p_h']}</h2><p class="intro">{t['p_p']}</p>
     <div class="lists"><div><h3>{t['get_h']}</h3><ul>{li(t['get'])}</ul></div><div><h3>{t['ask_h']}</h3><ul>{li(t['ask'])}</ul></div></div>
     <div class="next"><h3>{t['next_h']}</h3><ol>{"".join(f'<li><b>{a}</b><span>{b}</span></li>' for a,b in t['next'])}</ol></div></div>
-  <form id="pilot-form" data-subject="{e(t['mail_s'])}" data-lines="{e('|'.join(t['mail_k']))}">
+  <form id="pilot-form" data-subject="{e(t['mail_s'])}" data-wait="{e(t['f_wait'])}">
+    <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
     <h3>{t['f_h']}</h3>
-    <div class="row2"><label>{f[0]}<input id="f-name" name="name" required autocomplete="name"></label><label>{f[1]}<input id="f-company" name="company" required autocomplete="organization"></label></div>
+    <div class="row2"><label>{f[0]}<input id="f-name" name="{t['mail_k'][0]}" required autocomplete="name"></label><label>{f[1]}<input id="f-company" name="{t['mail_k'][1]}" required autocomplete="organization"></label></div>
     <label>{f[2]}<input id="f-email" name="email" type="email" required autocomplete="email"></label>
-    <div class="row2"><label>{f[3]}<input id="f-plants" name="plants" inputmode="numeric"></label><label>{f[4]}<input id="f-brands" name="brands"></label></div>
-    <label>{f[5]}<textarea id="f-msg" name="msg" rows="3"></textarea></label>
+    <div class="row2"><label>{f[3]}<input id="f-plants" name="{t['mail_k'][3]}" inputmode="numeric"></label><label>{f[4]}<input id="f-brands" name="{t['mail_k'][4]}"></label></div>
+    <label>{f[5]}<textarea id="f-msg" name="message" rows="3"></textarea></label>
     <button class="btn ink" type="submit">{t['f_btn']}</button>
-    <p class="done" role="status">{t['f_done']}</p>
+    <p class="done" role="status">{t['f_done']}</p><p class="err" role="alert">{t['f_err']}</p>
     <p class="note">{t['f_note']} <a href="mailto:hello@vilkio.com">hello@vilkio.com</a>.</p>
   </form>
 </div></section>

@@ -64,15 +64,16 @@
   <div><h2>Be one of the first installers to fit Vilkio.</h2><p class="intro">We’re looking for a few Lithuanian installers and O&amp;M companies with Huawei or Sungrow plants over 100 kW.</p>
     <div class="lists"><div><h3>You get</h3><ul><li>Free pilot units for your sites</li><li>Install support straight from the founder</li><li>A say in which brands and features come next</li></ul></div><div><h3>We ask for</h3><ul><li>One plant over 100 kW we can test on, with the owner’s OK</li><li>Honest feedback after the first month</li></ul></div></div>
     <div class="next"><h3>What happens next</h3><ol><li><b>A short call</b><span>15 minutes on your plants, brands and what owners are asking for.</span></li><li><b>Pick a plant together</b><span>One Huawei or Sungrow site where the owner is happy to test.</span></li><li><b>Install and watch</b><span>We fit Vilkio with your team and check the log together for a month.</span></li></ol></div></div>
-  <form id="pilot-form" data-subject="Vilkio pilot" data-lines="Name|Company|Email|Plants over 100 kW|Brands">
+  <form id="pilot-form" data-subject="Vilkio pilot" data-wait="Sending…">
+    <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
     <h3>Tell us about your plants</h3>
-    <div class="row2"><label>Name<input id="f-name" name="name" required autocomplete="name"></label><label>Company<input id="f-company" name="company" required autocomplete="organization"></label></div>
+    <div class="row2"><label>Name<input id="f-name" name="Name" required autocomplete="name"></label><label>Company<input id="f-company" name="Company" required autocomplete="organization"></label></div>
     <label>Email<input id="f-email" name="email" type="email" required autocomplete="email"></label>
-    <div class="row2"><label>Plants over 100 kW (optional)<input id="f-plants" name="plants" inputmode="numeric"></label><label>Inverter brands (optional)<input id="f-brands" name="brands"></label></div>
-    <label>Anything else (optional)<textarea id="f-msg" name="msg" rows="3"></textarea></label>
+    <div class="row2"><label>Plants over 100 kW (optional)<input id="f-plants" name="Plants over 100 kW" inputmode="numeric"></label><label>Inverter brands (optional)<input id="f-brands" name="Brands"></label></div>
+    <label>Anything else (optional)<textarea id="f-msg" name="message" rows="3"></textarea></label>
     <button class="btn ink" type="submit">Send</button>
-    <p class="done" role="status">Your email app should now be open. If it isn’t, write to hello@vilkio.com.</p>
-    <p class="note">This opens your email app with the message ready to send to <a href="mailto:hello@vilkio.com">hello@vilkio.com</a>.</p>
+    <p class="done" role="status">Thanks, it’s sent. We’ll get back to you soon.</p><p class="err" role="alert">Sorry, that didn’t go through. Please email hello@vilkio.com.</p>
+    <p class="note">Goes straight to our inbox. Prefer email? Write to <a href="mailto:hello@vilkio.com">hello@vilkio.com</a>.</p>
   </form>
 </div></section>
 </main>

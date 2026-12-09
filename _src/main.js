@@ -76,7 +76,13 @@ function draw(){
 }
 const ro=new ResizeObserver(draw);ro.observe(fig);
 const f=document.getElementById('pilot-form');
-f.addEventListener('submit',e=>{e.preventDefault();const k=f.dataset.lines.split('|'),v=n=>(f.elements[n].value||'').trim();
- const body=`${k[0]}: ${v('name')}\n${k[1]}: ${v('company')}\n${k[2]}: ${v('email')}\n${k[3]}: ${v('plants')||'-'}\n${k[4]}: ${v('brands')||'-'}\n\n${v('msg')}`;
- f.classList.add('sent');location.href='mailto:hello@vilkio.com?subject='+encodeURIComponent(f.dataset.subject+': '+v('company'))+'&body='+encodeURIComponent(body);});
+f.addEventListener('submit',async e=>{e.preventDefault();
+ const btn=f.querySelector('button'),label=btn.textContent;btn.disabled=true;btn.textContent=f.dataset.wait;f.classList.remove('sent','failed');
+ const d=Object.fromEntries(new FormData(f));
+ d._subject=f.dataset.subject+': '+(f.elements[2].value||'').trim();d._template='table';d._captcha='false';d.page=location.pathname;
+ try{const r=await fetch('https://formsubmit.co/ajax/hello@vilkio.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)});
+  const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)==='false')throw new Error(j.message||r.status);
+  f.classList.add('sent');f.reset();}
+ catch(err){f.classList.add('failed');console.warn(err)}
+ finally{btn.disabled=false;btn.textContent=label}});
 }
