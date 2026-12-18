@@ -75,7 +75,7 @@ T={
  next_h="What happens next",next=[("A short call","15 minutes on your plants, brands and what owners are asking for."),("A written test plan","Within a week we send a one-page plan: which site, what we test, and the terms."),("Pick a plant together","One Huawei or Sungrow site where the owner is happy to test."),("Install and watch","When pilot units are ready (we aim for the first half of 2027), we fit Vilkio with your team and run an 8-week free trial, reviewing the log with you along the way.")],
  ask_h="We ask for",ask=["One or two Huawei or Sungrow plants over 100 kW, with the owner’s OK","Site access for the install and a short call once a month","Honest feedback at the end. No obligation to buy."],
  f_h="Tell us about your plants",f=("Name","Company","Email","Plants over 100 kW (optional)","Inverter brands (optional)","Anything else (optional)"),f_btn="Send",
- f_note="Goes straight to our inbox. Prefer email? Write to",f_done="Thanks, it’s sent. We’ll get back to you soon.",f_err="Sorry, that didn’t go through. Please email hello@vilkio.com.",f_wait="Sending…",
+ f_note="Goes straight to our inbox. Prefer email? Write to",f_done="Thanks, it’s sent. We’ll get back to you soon.",f_err="Sorry, that didn’t go through. Please email info@vilkio.com.",f_wait="Sending…",
  mail_s="Vilkio pilot",mail_k=("Name","Company","Email","Plants over 100 kW","Brands"),
  ft_c="Contact",ft_l="Language",ft_tag="Vilkio means “the wolf’s” in Lithuanian.",ft_fine="© 2026 Vilkio. Product in development; nothing on this page is a certification claim."),
 "lt":dict(lang="lt",self="lt/",other="../",other_label="EN",other_name="English",R="../",
@@ -121,7 +121,7 @@ T={
  next_h="Kas toliau",next=[("Trumpas pokalbis","15 minučių apie jūsų elektrines, gamintojus ir tai, ko klausia savininkai."),("Bandymo planas raštu","Per savaitę atsiunčiame vieno puslapio planą: kuris objektas, ką bandome ir kokios sąlygos."),("Kartu išsirenkame elektrinę","Vieną Huawei ar Sungrow objektą, kurio savininkas sutinka bandyti."),("Įrengiame ir stebime","Kai bandomieji įrenginiai bus paruošti (siekiame 2027 m. pirmąjį pusmetį), įrengiame Vilkio kartu su jūsų komanda ir 8 savaites vykdome nemokamą bandymą, reguliariai kartu peržiūrėdami žurnalą.")],
  ask_h="Mes prašome",ask=["Vienos ar dviejų Huawei ar Sungrow elektrinių virš 100 kW, su savininko sutikimu","Prieigos prie objekto montavimui ir trumpo pokalbio kartą per mėnesį","Atviro atsiliepimo bandymo pabaigoje. Jokių įsipareigojimų pirkti."],
  f_h="Papasakokite apie savo elektrines",f=("Vardas","Įmonė","El. paštas","Kiek elektrinių virš 100 kW (nebūtina)","Inverterių gamintojai (nebūtina)","Kita (nebūtina)"),f_btn="Siųsti",
- f_note="Žinutė pateks tiesiai į mūsų pašto dėžutę. Mieliau rašote patys? Mūsų adresas",f_done="Ačiū, išsiųsta. Netrukus susisieksime.",f_err="Atsiprašome, nepavyko išsiųsti. Rašykite hello@vilkio.com.",f_wait="Siunčiama…",
+ f_note="Žinutė pateks tiesiai į mūsų pašto dėžutę. Mieliau rašote patys? Mūsų adresas",f_done="Ačiū, išsiųsta. Netrukus susisieksime.",f_err="Atsiprašome, nepavyko išsiųsti. Rašykite info@vilkio.com.",f_wait="Siunčiama…",
  mail_s="Vilkio pilotas",mail_k=("Vardas","Įmonė","El. paštas","Elektrinių virš 100 kW","Gamintojai"),
  ft_c="Kontaktai",ft_l="Kalba",ft_tag="",ft_fine="© 2026 Vilkio. Produktas kuriamas; šiame puslapyje nėra jokių sertifikavimo teiginių.")}
 
@@ -163,7 +163,7 @@ def page(t):
 <meta property="og:url" content="https://vilkio.com/{t['self']}">
 <meta property="og:image" content="https://vilkio.com/img/og.png">
 <meta property="og:site_name" content="Vilkio">
-<script type="application/ld+json">{{"@context":"https://schema.org","@graph":[{{"@type":"Organization","@id":"https://vilkio.com/#org","name":"Vilkio","url":"https://vilkio.com/","logo":"https://vilkio.com/img/icon-512.png","email":"hello@vilkio.com","description":"{e(t['desc'])}"}},{{"@type":"WebSite","@id":"https://vilkio.com/#site","name":"Vilkio","url":"https://vilkio.com/","inLanguage":["en","lt"],"publisher":{{"@id":"https://vilkio.com/#org"}}}}]}}</script>
+<script type="application/ld+json">{{"@context":"https://schema.org","@graph":[{{"@type":"Organization","@id":"https://vilkio.com/#org","name":"Vilkio","url":"https://vilkio.com/","logo":"https://vilkio.com/img/icon-512.png","email":"info@vilkio.com","description":"{e(t['desc'])}"}},{{"@type":"WebSite","@id":"https://vilkio.com/#site","name":"Vilkio","url":"https://vilkio.com/","inLanguage":["en","lt"],"publisher":{{"@id":"https://vilkio.com/#org"}}}}]}}</script>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="{R}fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{R}fonts/sg-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -220,14 +220,14 @@ def page(t):
     <label>{f[5]}<textarea id="f-msg" name="message" rows="3"></textarea></label>
     <button class="btn ink" type="submit">{t['f_btn']}</button>
     <p class="done" role="status">{t['f_done']}</p><p class="err" role="alert">{t['f_err']}</p>
-    <p class="note">{t['f_note']} <a href="mailto:hello@vilkio.com">hello@vilkio.com</a>.</p>
+    <p class="note">{t['f_note']} <a href="mailto:info@vilkio.com">info@vilkio.com</a>.</p>
   </form>
 </div></section>
 </main>
 <footer><div class="wrap">
   <div class="foot">
     <div><img src="{R}img/vilkio-lockup-reversed.svg" alt="Vilkio" width="150" height="44">{('<p>'+t['ft_tag']+'</p>') if t['ft_tag'] else ''}</div>
-    <div><h4>{t['ft_c']}</h4><a href="mailto:hello@vilkio.com">hello@vilkio.com</a><a href="mailto:teme@vilkio.com">teme@vilkio.com</a></div>
+    <div><h4>{t['ft_c']}</h4><a href="mailto:info@vilkio.com">info@vilkio.com</a><a href="mailto:teme@vilkio.com">teme@vilkio.com</a></div>
     <div><h4>{t['ft_l']}</h4><a href="{R}" hreflang="en">English</a><a href="{'lt/' if t['lang']=='en' else './'}" hreflang="lt">Lietuviškai</a></div>
   </div>
   <p class="fine">{t['ft_fine']}</p>
